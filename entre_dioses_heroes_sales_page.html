@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  background: #07020f;
+  font-family: 'EB Garamond', Georgia, serif;
+  color: #e8d5a0;
+  overflow-x: hidden;
+}
+
+.cinzel { font-family: 'Cinzel', serif; }
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,2,15,0.95);
+  border-bottom: 1px solid rgba(180,40,10,0.3);
+  padding: 0.9rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #d4af37;
+  letter-spacing: 0.15em;
+}
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(212,175,55,0.7);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #d4af37; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(180,40,10,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(120,20,5,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 60%, rgba(80,10,2,0.15) 0%, transparent 40%),
+    #07020f;
+}
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+.hero-border {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(212,175,55,0.12);
+  pointer-events: none;
+}
+.hero-border::after {
+  content:'';
+  position: absolute;
+  inset: 8px;
+  border: 0.5px solid rgba(212,175,55,0.06);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 780px;
+}
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.6em;
+  color: rgba(212,175,55,0.55);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(180,40,10,0.2);
+  border: 1px solid rgba(180,40,10,0.5);
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: #e05a30;
+  padding: 0.35rem 1.2rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+}
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.8rem, 9vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #d4af37;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.3rem;
+  text-shadow: 0 0 60px rgba(212,175,55,0.2);
+}
+.hero-title-sub {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: rgba(212,175,55,0.7);
+  margin-bottom: 1.8rem;
+}
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem auto;
+  max-width: 320px;
+}
+.hero-divider::before, .hero-divider::after {
+  content:'';
+  flex: 1;
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, rgba(212,175,55,0.5));
+}
+.hero-divider::after { background: linear-gradient(to left, transparent, rgba(212,175,55,0.5)); }
+.gem {
+  width: 7px; height: 7px;
+  background: #d4af37;
+  transform: rotate(45deg);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+.hero-desc {
+  font-size: 1.15rem;
+  color: rgba(232,213,160,0.8);
+  line-height: 1.85;
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  font-style: italic;
+}
+.hero-cta {
+  display: inline-block;
+  background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 50%, #8b1a1a 100%);
+  border: 1px solid rgba(212,175,55,0.4);
+  color: #f0d060;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 1rem 2.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.25s;
+  margin: 0 0.5rem;
+}
+.hero-cta:hover {
+  background: linear-gradient(135deg, #a02020 0%, #d44030 50%, #a02020 100%);
+  border-color: rgba(212,175,55,0.7);
+  color: #fff0a0;
+}
+.hero-cta.secondary {
+  background: transparent;
+  border-color: rgba(212,175,55,0.3);
+  color: rgba(212,175,55,0.7);
+}
+.hero-cta.secondary:hover {
+  background: rgba(212,175,55,0.08);
+  border-color: rgba(212,175,55,0.6);
+  color: #d4af37;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.4;
+  animation: pulse 2s ease-in-out infinite;
+}
+.hero-scroll span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: #d4af37;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, #d4af37, transparent);
+}
+
+/* ── EYE SVG ── */
+.eye-wrap { margin: 2rem auto; display: block; }
+
+/* ── SECTION BASE ── */
+section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.55em;
+  color: rgba(180,40,10,0.9);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  text-align: center;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: #d4af37;
+  text-align: center;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  color: rgba(232,213,160,0.7);
+  text-align: center;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  font-style: italic;
+}
+
+/* ── BOOK SHOWCASE ── */
+.book-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, #07020f 0%, #0d0520 50%, #07020f 100%);
+}
+.book-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.book-cover {
+  position: relative;
+  perspective: 800px;
+}
+.book-3d {
+  width: 220px;
+  height: 300px;
+  margin: 0 auto;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-15deg) rotateX(5deg);
+  filter: drop-shadow(-20px 20px 40px rgba(180,40,10,0.5));
+  transition: transform 0.4s;
+  cursor: pointer;
+}
+.book-3d:hover { transform: rotateY(-5deg) rotateX(3deg); }
+.book-face {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #0d0520 0%, #1c0f35 40%, #04020c 100%);
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 2px 6px 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+.book-spine {
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(to right, #150a28, #2a1540);
+  border-left: 1px solid rgba(212,175,55,0.15);
+  border-radius: 2px 0 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.book-spine-text {
+  font-family: 'Cinzel', serif;
+  font-size: 0.45rem;
+  letter-spacing: 0.25em;
+  color: rgba(212,175,55,0.5);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.book-face-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #d4af37;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.1;
+  margin: 0.8rem 0 0.3rem;
+}
+.book-face-sub {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: rgba(212,175,55,0.65);
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+.book-face-series {
+  font-family: 'Cinzel', serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.4em;
+  color: rgba(212,175,55,0.35);
+  text-transform: uppercase;
+  margin-top: 1.2rem;
+}
+.book-badge {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: linear-gradient(135deg, #8b1a1a, #c0392b);
+  border: 1px solid rgba(212,175,55,0.4);
+  color: #f0d060;
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  padding: 0.4rem 0.8rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.book-info { }
+.book-tag {
+  display: inline-block;
+  background: rgba(180,40,10,0.15);
+  border: 1px solid rgba(180,40,10,0.4);
+  font-family: 'Cinzel', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  color: #e05a30;
+  padding: 0.3rem 1rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.book-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #d4af37;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.05em;
+}
+.book-title-sm {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(212,175,55,0.6);
+  letter-spacing: 0.3em;
+  margin-bottom: 1.2rem;
+}
+.book-desc {
+  font-size: 1rem;
+  color: rgba(232,213,160,0.75);
+  line-height: 1.85;
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.book-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(212,175,55,0.6);
+}
+.meta-dot {
+  width: 5px; height: 5px;
+  background: #e05a30;
+  transform: rotate(45deg);
+}
+.price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.price-main {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #d4af37;
+}
+.price-orig {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: rgba(212,175,55,0.35);
+  text-decoration: line-through;
+}
+.price-save {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: #e05a30;
+  background: rgba(180,40,10,0.15);
+  border: 1px solid rgba(180,40,10,0.35);
+  padding: 0.3rem 0.8rem;
+  border-radius: 2px;
+}
+
+/* ── CHAPTERS ── */
+.chapters-section { padding: 5rem 2rem; }
+.chapters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border: 1px solid rgba(212,175,55,0.1);
+  max-width: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.chapter-item {
+  padding: 1.4rem 1.8rem;
+  background: rgba(13,7,32,0.6);
+  border: 1px solid rgba(212,175,55,0.06);
+  transition: background 0.2s;
+  cursor: default;
+}
+.chapter-item:hover { background: rgba(28,15,53,0.8); }
+.chapter-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: rgba(180,40,10,0.8);
+  margin-bottom: 0.4rem;
+}
+.chapter-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: #d4af37;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+.chapter-desc {
+  font-size: 0.85rem;
+  color: rgba(232,213,160,0.55);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── WHAT YOU GET ── */
+.benefits-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, #07020f 0%, #0a0418 100%);
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.benefit-card {
+  background: rgba(13,7,32,0.7);
+  border: 1px solid rgba(212,175,55,0.1);
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  border-radius: 2px;
+  transition: border-color 0.25s;
+}
+.benefit-card:hover { border-color: rgba(212,175,55,0.25); }
+.benefit-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.benefit-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #d4af37;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+.benefit-text {
+  font-size: 0.9rem;
+  color: rgba(232,213,160,0.6);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonial-section { padding: 5rem 2rem; }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.testimonial-card {
+  background: rgba(13,7,32,0.5);
+  border: 1px solid rgba(212,175,55,0.1);
+  padding: 1.5rem;
+  border-radius: 2px;
+}
+.testimonial-stars {
+  color: #d4af37;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.15em;
+}
+.testimonial-text {
+  font-size: 0.9rem;
+  color: rgba(232,213,160,0.75);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+.testimonial-author {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(212,175,55,0.55);
+}
+
+/* ── PRICING ── */
+.pricing-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, #07020f 0%, #0d0520 60%, #07020f 100%);
+}
+.pricing-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: rgba(13,7,32,0.9);
+  border: 1px solid rgba(212,175,55,0.2);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  position: relative;
+  border-radius: 2px;
+}
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #c0392b, transparent);
+}
+.pricing-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: rgba(180,40,10,0.9);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.pricing-book {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #d4af37;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+.pricing-subtitle { font-style: italic; color: rgba(212,175,55,0.55); font-size: 0.9rem; margin-bottom: 2rem; }
+.pricing-price {
+  font-family: 'Cinzel', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #d4af37;
+  line-height: 1;
+}
+.pricing-currency { font-size: 1.5rem; vertical-align: super; }
+.pricing-period { font-size: 1rem; color: rgba(212,175,55,0.45); font-weight: 400; }
+.pricing-orig {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: rgba(212,175,55,0.3);
+  text-decoration: line-through;
+  margin: 0.3rem 0 1.5rem;
+}
+.pricing-divider {
+  border: none;
+  border-top: 1px solid rgba(212,175,55,0.1);
+  margin: 1.5rem 0;
+}
+.pricing-features { list-style: none; margin-bottom: 2rem; text-align: left; }
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.55rem 0;
+  font-size: 0.9rem;
+  color: rgba(232,213,160,0.75);
+  border-bottom: 1px solid rgba(212,175,55,0.05);
+}
+.pricing-features li:last-child { border-bottom: none; }
+.check { color: #d4af37; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+.pricing-cta {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 50%, #8b1a1a 100%);
+  border: 1px solid rgba(212,175,55,0.35);
+  color: #f0d060;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 1.1rem;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.25s;
+  margin-bottom: 1rem;
+}
+.pricing-cta:hover {
+  background: linear-gradient(135deg, #a02020 0%, #d44030 50%, #a02020 100%);
+  color: #fff8c0;
+}
+.pricing-guarantee {
+  font-size: 0.75rem;
+  color: rgba(212,175,55,0.4);
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+/* ── FAQ ── */
+.faq-section { padding: 4rem 2rem; max-width: 700px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid rgba(212,175,55,0.1);
+  overflow: hidden;
+}
+.faq-q {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: #d4af37;
+  padding: 1.2rem 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+.faq-icon { color: #e05a30; font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; }
+.faq-a {
+  font-size: 0.95rem;
+  color: rgba(232,213,160,0.7);
+  line-height: 1.8;
+  font-style: italic;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding-bottom: 0;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.2rem; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+/* ── FOOTER ── */
+footer {
+  background: #04020c;
+  border-top: 1px solid rgba(212,175,55,0.1);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #d4af37;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+.footer-tagline {
+  font-size: 0.85rem;
+  color: rgba(212,175,55,0.4);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+.footer-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: rgba(212,175,55,0.35);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.footer-links a:hover { color: rgba(212,175,55,0.6); }
+.footer-copy {
+  font-family: 'Cinzel', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  color: rgba(212,175,55,0.2);
+}
+
+/* ── SEPARATOR ── */
+.sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  opacity: 0.3;
+}
+.sep-line { flex: 1; height: 0.5px; background: rgba(212,175,55,0.5); max-width: 200px; }
+.sep-symbol {
+  font-family: 'Cinzel', serif;
+  color: #d4af37;
+  font-size: 1rem;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-120vh) translateX(30px); opacity: 0; }
+}
+@keyframes pulse {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+@keyframes flicker {
+  0%,100% { opacity: 0.15; }
+  50% { opacity: 0.22; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo cinzel">Entre Dioses y Héroes</div>
+  <ul class="nav-links">
+    <li><a href="#libro" onclick="document.getElementById('libro').scrollIntoView({behavior:'smooth'});return false;">El Libro</a></li>
+    <li><a href="#contenido" onclick="document.getElementById('contenido').scrollIntoView({behavior:'smooth'});return false;">Contenido</a></li>
+    <li><a href="#precio" onclick="document.getElementById('precio').scrollIntoView({behavior:'smooth'});return false;">Obtener</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="max-width:none;padding:0;">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-border"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Manuscritos Prohibidos · Vol. I</p>
+    <div class="hero-tag">★ Ahora Disponible ★</div>
+    <h1 class="hero-title">ENOC</h1>
+    <p class="hero-title-sub">Los Misterios Borrados</p>
+    <div class="hero-divider"><div class="gem"></div></div>
+
+    <!-- Eye of Providence -->
+    <svg class="eye-wrap" width="80" height="70" viewBox="0 0 80 70">
+      <polygon points="40,5 75,58 5,58" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="1"/>
+      <polygon points="40,18 65,52 15,52" fill="none" stroke="rgba(212,175,55,0.15)" stroke-width="0.5"/>
+      <ellipse cx="40" cy="38" rx="16" ry="11" fill="none" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+      <circle cx="40" cy="38" r="7" fill="rgba(180,40,10,0.3)" stroke="rgba(212,175,55,0.5)" stroke-width="0.5"/>
+      <circle cx="40" cy="38" r="3.5" fill="rgba(180,40,10,0.7)"/>
+      <line x1="40" y1="5" x2="40" y2="18" stroke="rgba(212,175,55,0.35)" stroke-width="0.5" stroke-dasharray="2,2"/>
+    </svg>
+
+    <p class="hero-desc">El texto que fue borrado de la Biblia por más de 1,500 años.<br>Lo que los ángeles no querían que supieras.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;">
+      <a class="hero-cta" href="#precio" onclick="document.getElementById('precio').scrollIntoView({behavior:'smooth'});return false;">Quiero Acceder Ahora</a>
+      <a class="hero-cta secondary" href="#contenido" onclick="document.getElementById('contenido').scrollIntoView({behavior:'smooth'});return false;">Ver Contenido</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Descubre</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- BOOK SHOWCASE -->
+<div class="book-section" id="libro">
+  <div class="book-inner">
+    <div class="book-cover">
+      <div class="book-3d" title="El Libro de Enoc — Los Misterios Borrados">
+        <div class="book-spine">
+          <span class="book-spine-text">ENOC · Entre Dioses y Héroes</span>
+        </div>
+        <div class="book-face">
+          <svg width="60" height="55" viewBox="0 0 80 70" style="margin-bottom:0.5rem;">
+            <polygon points="40,5 75,58 5,58" fill="none" stroke="rgba(212,175,55,0.4)" stroke-width="1.2"/>
+            <ellipse cx="40" cy="38" rx="15" ry="10" fill="none" stroke="rgba(212,175,55,0.6)" stroke-width="1"/>
+            <circle cx="40" cy="38" r="7" fill="rgba(180,40,10,0.5)" stroke="rgba(212,175,55,0.6)" stroke-width="0.8"/>
+            <circle cx="40" cy="38" r="3" fill="rgba(212,175,55,0.8)"/>
+          </svg>
+          <div class="book-face-title">EL LIBRO<br>DE ENOC</div>
+          <div class="book-face-sub">Los Misterios Borrados</div>
+          <div style="width:80%;height:0.5px;background:rgba(212,175,55,0.25);margin:0.8rem auto;"></div>
+          <div class="book-face-series">Entre Dioses y Héroes</div>
+        </div>
+        <div class="book-badge">Nuevo</div>
+      </div>
+    </div>
+    <div class="book-info">
+      <div class="book-tag">★ Manuscritos Prohibidos Vol. I</div>
+      <h2 class="book-title">El Libro<br>de Enoc</h2>
+      <p class="book-title-sm">Los Misterios Borrados</p>
+      <p class="book-desc">El texto más perturbador que fue excluido de la Biblia. Ángeles que descendieron, se rebelaron y corrompieron a la humanidad. El origen del mal. Los secretos que el poder religioso decidió enterrar por 1,500 años.</p>
+      <div class="book-meta">
+        <div class="book-meta-item"><div class="meta-dot"></div><span>+300 páginas</span></div>
+        <div class="book-meta-item"><div class="meta-dot"></div><span>17 Capítulos</span></div>
+        <div class="book-meta-item"><div class="meta-dot"></div><span>Formato Digital</span></div>
+        <div class="book-meta-item"><div class="meta-dot"></div><span>Glosario Completo</span></div>
+      </div>
+      <div class="price-block">
+        <span class="price-main">$9.99</span>
+        <span class="price-orig">$19.99</span>
+        <span class="price-save">50% OFF</span>
+      </div>
+      <a class="hero-cta" href="#precio" onclick="document.getElementById('precio').scrollIntoView({behavior:'smooth'});return false;" style="display:inline-block;">Obtener el Ebook</a>
+    </div>
+  </div>
+</div>
+
+<div class="sep"><div class="sep-line"></div><div class="sep-symbol">✦</div><div class="sep-line"></div></div>
+
+<!-- CHAPTERS -->
+<section class="chapters-section" id="contenido" style="max-width:none;">
+  <div style="max-width:860px;margin:0 auto;padding:0 1rem;">
+    <p class="section-label">Lo Que Descubrirás</p>
+    <h2 class="section-title">Contenido del Libro</h2>
+    <p class="section-subtitle">Desde el origen de los ángeles caídos hasta la supresión más grande de la historia religiosa.</p>
+    <div class="chapters-grid">
+      <div class="chapter-item">
+        <p class="chapter-num">Parte I</p>
+        <p class="chapter-name">El Texto Prohibido</p>
+        <p class="chapter-desc">El texto que fue borrado de la Biblia y por qué el poder lo temía.</p>
+      </div>
+      <div class="chapter-item">
+        <p class="chapter-num">Parte II</p>
+        <p class="chapter-name">Los Vigilantes</p>
+        <p class="chapter-desc">Los 200 ángeles que descendieron, tomaron mujeres y enseñaron secretos prohibidos.</p>
+      </div>
+      <div class="chapter-item">
+        <p class="chapter-num">Parte III</p>
+        <p class="chapter-name">Azazel y los Nefilim</p>
+        <p class="chapter-desc">El origen de las criaturas híbridas y los conocimientos que no debían existir.</p>
+      </div>
+      <div class="chapter-item">
+        <p class="chapter-num">Parte IV</p>
+        <p class="chapter-name">Los Siete Cielos</p>
+        <p class="chapter-desc">El viaje de Enoc a través de los cielos y lo que encontró en cada uno.</p>
+      </div>
+      <div class="chapter-item">
+        <p class="chapter-num">Parte V</p>
+        <p class="chapter-name">Las Parábolas</p>
+        <p class="chapter-desc">El Hijo del Hombre celestial y la figura que los primeros cristianos aplicaron a Jesús.</p>
+      </div>
+      <div class="chapter-item">
+        <p class="chapter-num">Parte VI</p>
+        <p class="chapter-name">Las Luminarias</p>
+        <p class="chapter-desc">Astronomía sagrada: el calendario solar de 364 días y la gran controversia cósmica.</p>
+      </div>
+      <div class="chapter-item">
+        <p class="chapter-num">Parte VII</p>
+        <p class="chapter-name">El Diluvio y el Juicio</p>
+        <p class="chapter-desc">Por qué el diluvio fue la respuesta divina a la corrupción de los Vigilantes.</p>
+      </div>
+      <div class="chapter-item">
+        <p class="chapter-num">Epílogo</p>
+        <p class="chapter-name">¿Por Qué Fue Borrado?</p>
+        <p class="chapter-desc">Las cuatro razones por las que el poder religioso decidió silenciar este texto para siempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><div class="sep-symbol">✦</div><div class="sep-line"></div></div>
+
+<!-- BENEFITS -->
+<section class="benefits-section" style="max-width:none;padding:5rem 2rem;">
+  <div style="max-width:860px;margin:0 auto;">
+    <p class="section-label">¿Qué Incluye?</p>
+    <h2 class="section-title">Todo lo que Recibes</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <span class="benefit-icon">📖</span>
+        <p class="benefit-title">Ebook Completo</p>
+        <p class="benefit-text">Más de 300 páginas de investigación profunda sobre el Libro de Enoc y sus misterios.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🗂️</span>
+        <p class="benefit-title">Glosario Detallado</p>
+        <p class="benefit-text">Todos los términos, nombres y conceptos clave explicados con su origen etimológico.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">⚡</span>
+        <p class="benefit-title">Acceso Inmediato</p>
+        <p class="benefit-text">Descarga instantánea. Lee en cualquier dispositivo, en cualquier lugar del mundo.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🔮</span>
+        <p class="benefit-title">Contexto Histórico</p>
+        <p class="benefit-text">El trasfondo histórico completo del Segundo Templo y los Manuscritos del Mar Muerto.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🏛️</span>
+        <p class="benefit-title">Fuentes Académicas</p>
+        <p class="benefit-text">Basado en las traducciones de R.H. Charles, Michael Knibb y George Nickelsburg.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🌑</span>
+        <p class="benefit-title">Más Volúmenes</p>
+        <p class="benefit-text">Primera entrega de la serie. Acceso prioritario a futuros manuscritos prohibidos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><div class="sep-symbol">✦</div><div class="sep-line"></div></div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section" style="max-width:none;padding:5rem 2rem;">
+  <div style="max-width:860px;margin:0 auto;">
+    <p class="section-label">Lectores</p>
+    <h2 class="section-title">Lo Que Dicen</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Nunca pensé que un texto tan antiguo pudiera sacudir tanto mis creencias. El contexto histórico es fascinante."</p>
+        <p class="testimonial-author">— Carlos M., México</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Lo leí de una sentada. Cada capítulo te deja con más preguntas que respuestas. Impresionante investigación."</p>
+        <p class="testimonial-author">— Ana R., España</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Suscriptor del canal desde hace tiempo. El ebook lleva todo un nivel más allá. El glosario solo ya vale el precio."</p>
+        <p class="testimonial-author">— Javier P., Argentina</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="precio" style="max-width:none;">
+  <div style="max-width:480px;margin:0 auto;padding:0 1rem;">
+    <p class="section-label" style="text-align:center;">Acceso Completo</p>
+    <h2 class="section-title">Obtén el Ebook</h2>
+  </div>
+  <div class="pricing-card">
+    <p class="pricing-name">Manuscritos Prohibidos · Vol. I</p>
+    <p class="pricing-book">El Libro de Enoc</p>
+    <p class="pricing-subtitle">Los Misterios Borrados</p>
+    <div class="pricing-price"><span class="pricing-currency">$</span>9<span style="font-size:2rem;">.99</span> <span class="pricing-period">USD</span></div>
+    <p class="pricing-orig">Precio regular: $19.99</p>
+    <hr class="pricing-divider"/>
+    <ul class="pricing-features">
+      <li><span class="check">✦</span>Ebook completo en PDF (300+ páginas)</li>
+      <li><span class="check">✦</span>17 capítulos de investigación profunda</li>
+      <li><span class="check">✦</span>Glosario de términos y nombres</li>
+      <li><span class="check">✦</span>Fuentes y referencias académicas</li>
+      <li><span class="check">✦</span>Acceso inmediato y descarga directa</li>
+      <li><span class="check">✦</span>Lee en cualquier dispositivo</li>
+    </ul>
+    <button class="pricing-cta" onclick="sendPrompt('Quiero comprar el ebook del Libro de Enoc, ¿cómo continúo?')">⬇ Quiero Este Libro Ahora</button>
+    <p class="pricing-guarantee">✦ Pago seguro · Acceso inmediato · Descarga directa</p>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><div class="sep-symbol">✦</div><div class="sep-line"></div></div>
+
+<!-- FAQ -->
+<section class="faq-section" style="max-width:700px;margin:0 auto;">
+  <p class="section-label" style="text-align:center;">Preguntas</p>
+  <h2 class="section-title">Preguntas Frecuentes</h2>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">¿En qué formato recibiré el ebook? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Recibirás el ebook en formato PDF de alta calidad, compatible con cualquier dispositivo: computadora, tablet, teléfono o cualquier lector de PDF.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">¿Cuándo recibo el acceso? <span class="faq-icon">+</span></div>
+    <div class="faq-a">El acceso es inmediato. Luego de completar tu pago recibirás un enlace de descarga directa. No esperas nada.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">¿Es un libro académico o accesible para todos? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Está escrito para cualquier persona curiosa. No necesitas conocimientos previos de historia o teología. El glosario incluido explica todos los términos especializados.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">¿Habrá más volúmenes de la serie? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Sí. Este es el Vol. I de la serie "Manuscritos Prohibidos". Los compradores del primer volumen tendrán acceso prioritario a los siguientes lanzamientos.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Entre Dioses y Héroes</div>
+  <p class="footer-tagline">Revelamos lo que nunca te dijeron.</p>
+  <ul class="footer-links">
+    <li><a href="#">YouTube</a></li>
+    <li><a href="#">Contacto</a></li>
+    <li><a href="#">Privacidad</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Entre Dioses y Héroes · Todos los derechos reservados</p>
+</footer>
+
+<script>
+const pc = document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  const size = Math.random()*3+1;
+  const colors = ['rgba(212,175,55,0.6)','rgba(180,40,10,0.7)','rgba(212,175,55,0.4)'];
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${8+Math.random()*12}s;
+    animation-delay:${Math.random()*8}s;
+  `;
+  pc.appendChild(p);
+}
+</script>
+</body>
+</html>
